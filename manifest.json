@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#101217",
   "theme_color": "#111318",
-  "description": "自分専用の週間課題管理アプリ",
+  "description": "自分専用の課題管理アプリ（週間課題・単発課題）",
   "icons": [
     {
       "src": "icon.svg",
