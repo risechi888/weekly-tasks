@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="description" content="自分専用の週間課題管理アプリ">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Weekly Tasks</title>
+<style>
+:root{color-scheme:dark;--bg:#101217;--panel:#191d25;--panel2:#222834;--line:#303744;--text:#f4f6fa;--muted:#9aa4b2;--blue:#5795f7;--blue2:#2f6ed1;--green:#58c79a;--red:#f07878;--shadow:0 14px 36px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d2a42 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{width:min(760px,100%);margin:auto;padding:28px 20px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#3e83ec,#2455a6);display:grid;place-items:center;box-shadow:0 8px 24px #2462bd55}.logo svg{width:25px}
+.brand h1{font-size:17px;margin:0;letter-spacing:.2px}.brand p{margin:1px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.2px}
+.header-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;width:40px;height:40px}
+h2{font-size:27px;letter-spacing:-.6px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 22px;font-size:13px}
+.progress-card{background:linear-gradient(135deg,#1c2636,#1a202b);border:1px solid #34445d;border-radius:20px;padding:19px 20px;margin-bottom:25px;box-shadow:var(--shadow)}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.progress-top span:first-child{font-weight:650}.count{font-size:14px;color:#b9d3ff}.bar{height:8px;border-radius:99px;background:#354153;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#4386ed,#73b6ff);border-radius:99px;transition:width .25s}
+.progress-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:9px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.section-head h3{font-size:15px;margin:0}.add-btn{border:0;background:var(--blue);color:white;border-radius:12px;padding:10px 14px;font-weight:650;box-shadow:0 6px 18px #3479df44}
+.task-list{display:grid;gap:10px}.task{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 14px;min-width:0;transition:.2s}.task.done{opacity:.66}.check{appearance:none;flex:none;width:23px;height:23px;border:1.7px solid #687487;border-radius:8px;background:#12161d;display:grid;place-items:center;margin:0}.check:checked{background:var(--blue);border-color:var(--blue)}.check:checked:after{content:"✓";font-weight:800;color:white;font-size:15px}
+.task-main{flex:1;min-width:0}.task-title{font-weight:620;overflow-wrap:anywhere}.done .task-title{text-decoration:line-through;color:var(--muted)}.task-meta{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:3px}.tag{padding:2px 7px;border-radius:6px;background:#26364d;color:#a9ccff}.tag.overdue{background:#44292c;color:#ffaaaa}.task-actions{display:flex;gap:5px}.small-btn{width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:#8994a4}.small-btn:active{background:var(--panel2)}
+.empty{padding:36px 16px;text-align:center;border:1px dashed #3b4554;border-radius:16px;color:var(--muted)}.empty strong{display:block;color:var(--text);margin-bottom:5px}
+.note{margin:18px 2px 0;color:#7f8998;font-size:11px;line-height:1.7}
+dialog{width:min(440px,calc(100% - 28px));border:1px solid #3a4554;border-radius:20px;background:#1a1f28;color:var(--text);padding:0;box-shadow:0 24px 80px #000b}
+dialog::backdrop{background:#05070bcc;backdrop-filter:blur(4px)}.modal{padding:22px}.modal h3{margin:0 0 18px;font-size:19px}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:12px;color:#aab4c2}.field input{width:100%;background:#10141b;border:1px solid #394353;border-radius:11px;padding:12px;color:var(--text);outline:none}.field input:focus{border-color:var(--blue)}.modal-actions{display:flex;gap:9px;margin-top:20px}.modal-actions button{flex:1;border-radius:11px;padding:11px;border:1px solid var(--line);background:#252c38;color:var(--text)}.modal-actions .primary{background:var(--blue2);border-color:var(--blue2)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8edf5;color:#111827;padding:10px 16px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#697483;font-size:10px;margin-top:32px}
+@media(min-width:600px){.app{padding-top:38px}.task{padding:15px 17px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><div><h1>Weekly Tasks</h1><p>PERSONAL TASK MANAGER</p></div></div>
+ <div class="header-actions"><button class="icon-btn" id="exportBtn" title="バックアップを書き出す" aria-label="バックアップを書き出す">⇧</button><button class="icon-btn" id="importBtn" title="バックアップを読み込む" aria-label="バックアップを読み込む">⇩</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</header>
+<section>
+ <h2>今週の課題</h2><p class="sub" id="weekLabel"></p>
+ <div class="progress-card"><div class="progress-top"><span>今週の進捗</span><span class="count" id="progressCount">0 / 0 完了</span></div><div class="bar"><div id="progressBar"></div></div><div class="progress-foot"><span id="progressMessage">まずは課題を追加しよう</span><span id="progressPercent">0%</span></div></div>
+</section>
+<section>
+ <div class="section-head"><h3>課題一覧</h3><button class="add-btn" id="addBtn">＋ 課題を追加</button></div>
+ <div class="task-list" id="taskList"></div>
+</section>
+<p class="note">各課題は登録から7日ごとに新しい週へ更新され、完了チェックがリセットされます。期限を設定した場合は、リセット時に期限も7日後へ進みます。データはこのブラウザ内に保存されます。</p>
+<footer>WEEKLY TASKS · YOUR OWN PACE</footer>
+</main>
+<dialog id="taskDialog"><form class="modal" id="taskForm">
+ <h3 id="dialogTitle">課題を追加</h3>
+ <div class="field"><label for="taskName">課題名</label><input id="taskName" maxlength="100" placeholder="例：化学レポート" required></div>
+ <div class="field"><label for="taskDue">提出期限（任意）</label><input id="taskDue" type="date"></div>
+ <div class="modal-actions"><button type="button" id="cancelBtn">キャンセル</button><button class="primary" type="submit">保存する</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const KEY='weeklyTasks.v1';
+let tasks=[], editingId=null;
+const $=id=>document.getElementById(id);
+const dateOnly=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const addDays=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return fmtDate(d)};
+const fmtDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDate=s=>new Date(s+'T12:00:00');
+const displayDate=s=>s?new Intl.DateTimeFormat('ja-JP',{month:'numeric',day:'numeric',weekday:'short'}).format(parseDate(s)):'期限なし';
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks))}
+function load(){try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(tasks))tasks=[]}catch{tasks=[]}processResets()}
+function processResets(){
+ const now=dateOnly(new Date());
+ let changed=false;
+ tasks.forEach(t=>{
+  if(!t.nextReset)return;
+  let next=parseDate(t.nextReset), loops=0;
+  while(dateOnly(next)<=now && loops<520){
+   t.done=false;
+   if(t.dueDate)t.dueDate=addDays(t.dueDate,7);
+   next.setDate(next.getDate()+7);loops++;changed=true;
+  }
+  if(loops)t.nextReset=fmtDate(next);
+ });
+ if(changed)save();
+}
+function mondayOf(d){const x=dateOnly(d);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
+function render(){
+ processResets();
+ const today=dateOnly(new Date()), mon=mondayOf(today), sun=new Date(mon);sun.setDate(sun.getDate()+6);
+ $('weekLabel').textContent=`${mon.getMonth()+1}月${mon.getDate()}日 〜 ${sun.getMonth()+1}月${sun.getDate()}日`;
+ const done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
+ $('progressCount').textContent=`${done} / ${total} 完了`;$('progressBar').style.width=pct+'%';$('progressPercent').textContent=pct+'%';
+ $('progressMessage').textContent=total?(pct===100?'全部完了！おつかれさま！':'自分のペースで進めよう'):'まずは課題を追加しよう';
+ const list=$('taskList');
+ if(!tasks.length){list.innerHTML='<div class="empty"><strong>まだ課題がありません</strong>「課題を追加」から最初のタスクを登録しよう。</div>';return}
+ const sorted=[...tasks].sort((a,b)=>(a.done-b.done)||((a.dueDate||'9999').localeCompare(b.dueDate||'9999')));
+ list.innerHTML=sorted.map(t=>{
+  const overdue=t.dueDate&&!t.done&&t.dueDate<fmtDate(today);
+  return `<article class="task ${t.done?'done':''}">
+   <input class="check" type="checkbox" aria-label="${escapeHTML(t.name)}を完了" data-check="${t.id}" ${t.done?'checked':''}>
+   <div class="task-main"><div class="task-title">${escapeHTML(t.name)}</div><div class="task-meta"><span class="tag ${overdue?'overdue':''}">${t.dueDate?(overdue?'期限超過 · ':'期限 · ')+displayDate(t.dueDate):'期限なし'}</span><span>次回リセット：${displayDate(t.nextReset)}</span></div></div>
+   <div class="task-actions"><button class="small-btn" data-edit="${t.id}" aria-label="編集">✎</button><button class="small-btn" data-delete="${t.id}" aria-label="削除">⋯</button></div>
+  </article>`;
+ }).join('');
+}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
+function openAdd(){editingId=null;$('dialogTitle').textContent='課題を追加';$('taskName').value='';$('taskDue').value='';$('taskDialog').showModal();$('taskName').focus()}
+function openEdit(id){const t=tasks.find(x=>x.id===id);if(!t)return;editingId=id;$('dialogTitle').textContent='課題を編集';$('taskName').value=t.name;$('taskDue').value=t.dueDate||'';$('taskDialog').showModal()}
+$('addBtn').onclick=openAdd;$('cancelBtn').onclick=()=>$('taskDialog').close();
+$('taskForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('taskName').value.trim();if(!name)return;
+ const due=$('taskDue').value||null;
+ if(editingId){const t=tasks.find(x=>x.id===editingId);if(t){t.name=name;t.dueDate=due}}
+ else{const today=fmtDate(new Date());tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,dueDate:due,done:false,createdAt:today,nextReset:addDays(today,7)})}
+ save();$('taskDialog').close();render();toast(editingId?'課題を更新しました':'課題を追加しました');
+});
+$('taskList').addEventListener('change',e=>{const id=e.target.dataset.check;if(!id)return;const t=tasks.find(x=>x.id===id);if(t){t.done=e.target.checked;save();render()}});
+$('taskList').addEventListener('click',e=>{
+ const edit=e.target.closest('[data-edit]')?.dataset.edit;if(edit){openEdit(edit);return}
+ const del=e.target.closest('[data-delete]')?.dataset.delete;if(del){const t=tasks.find(x=>x.id===del);if(t&&confirm(`「${t.name}」を削除しますか？`)){tasks=tasks.filter(x=>x.id!==del);save();render();toast('課題を削除しました')}}
+});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Weekly Tasks',version:1,tasks},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='weekly-tasks-backup.json';a.click();URL.revokeObjectURL(a.href);toast('バックアップを書き出しました')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const incoming=Array.isArray(data)?data:data.tasks;if(!Array.isArray(incoming))throw Error();if(confirm('現在の課題をバックアップの内容で置き換えますか？')){tasks=incoming.filter(t=>t&&t.id&&t.name&&t.nextReset);save();render();toast('バックアップを読み込みました')}}catch{alert('バックアップファイルを読み込めませんでした。')}e.target.value=''};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){processResets();render()}});
+load();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script>
+</body>
+</html>
