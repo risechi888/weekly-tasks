@@ -9,156 +9,48 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Weekly Tasks</title>
 <style>
-:root{color-scheme:dark;--bg:#101217;--panel:#191d25;--panel2:#222834;--line:#303744;--text:#f4f6fa;--muted:#9aa4b2;--blue:#5795f7;--blue2:#2f6ed1;--green:#58c79a;--red:#f07878;--shadow:0 14px 36px #0005}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d2a42 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer}
-.app{width:min(760px,100%);margin:auto;padding:28px 20px calc(32px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
-.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#3e83ec,#2455a6);display:grid;place-items:center;box-shadow:0 8px 24px #2462bd55}.logo svg{width:25px}
-.brand h1{font-size:17px;margin:0;letter-spacing:.2px}.brand p{margin:1px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.2px}
-.header-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;width:40px;height:40px}
-h2{font-size:27px;letter-spacing:-.6px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 22px;font-size:13px}
-.progress-card{background:linear-gradient(135deg,#1c2636,#1a202b);border:1px solid #34445d;border-radius:20px;padding:19px 20px;margin-bottom:25px;box-shadow:var(--shadow)}
-.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.progress-top span:first-child{font-weight:650}.count{font-size:14px;color:#b9d3ff}.bar{height:8px;border-radius:99px;background:#354153;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#4386ed,#73b6ff);border-radius:99px;transition:width .25s}
-.progress-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:9px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.section-head h3{font-size:15px;margin:0}.add-btn{border:0;background:var(--blue);color:white;border-radius:12px;padding:10px 14px;font-weight:650;box-shadow:0 6px 18px #3479df44}
-.group-title{font-size:13px;color:#b9c7d9;font-weight:700;margin:22px 0 9px;display:flex;align-items:center;gap:8px}.group-title:first-child{margin-top:0}.group-title small{font-weight:500;color:var(--muted)}
-.task-list{display:grid;gap:10px}.task{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0;transition:.2s}.task.done{opacity:.66}.check{appearance:none;flex:none;width:23px;height:23px;border:1.7px solid #687487;border-radius:8px;background:#12161d;display:grid;place-items:center;margin:0}.check:checked{background:var(--blue);border-color:var(--blue)}.check:checked:after{content:"✓";font-weight:800;color:white;font-size:15px}
-.task-main{flex:1;min-width:0}.task-title{font-weight:620;overflow-wrap:anywhere}.done .task-title{text-decoration:line-through;color:var(--muted)}.task-meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:4px}.tag{padding:2px 7px;border-radius:6px;background:#26364d;color:#a9ccff}.tag.overdue{background:#44292c;color:#ffaaaa}.tag.once{background:#3b3047;color:#d7b9ff}.task-actions{display:flex;gap:5px}.small-btn{width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:#8994a4}.small-btn:active{background:var(--panel2)}
-.empty{padding:30px 16px;text-align:center;border:1px dashed #3b4554;border-radius:16px;color:var(--muted)}.empty strong{display:block;color:var(--text);margin-bottom:5px}.empty.compact{padding:18px}
-.note{margin:18px 2px 0;color:#7f8998;font-size:11px;line-height:1.7}
-dialog{width:min(440px,calc(100% - 28px));border:1px solid #3a4554;border-radius:20px;background:#1a1f28;color:var(--text);padding:0;box-shadow:0 24px 80px #000b}
-dialog::backdrop{background:#05070bcc;backdrop-filter:blur(4px)}.modal{padding:22px}.modal h3{margin:0 0 18px;font-size:19px}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:12px;color:#aab4c2}.field input,.field select{width:100%;background:#10141b;border:1px solid #394353;border-radius:11px;padding:12px;color:var(--text);outline:none;min-height:46px}.field input:focus,.field select:focus{border-color:var(--blue)}.help{font-size:11px;color:var(--muted);margin-top:-7px;margin-bottom:12px}.hidden{display:none!important}.modal-actions{display:flex;gap:9px;margin-top:20px}.modal-actions button{flex:1;border-radius:11px;padding:11px;border:1px solid var(--line);background:#252c38;color:var(--text)}.modal-actions .primary{background:var(--blue2);border-color:var(--blue2)}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8edf5;color:#111827;padding:10px 16px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-footer{text-align:center;color:#697483;font-size:10px;margin-top:32px}
-@media(min-width:600px){.app{padding-top:38px}.task{padding:15px 17px}}
+:root{color-scheme:dark;--bg:#101217;--panel:#191d25;--line:#303744;--text:#f4f6fa;--muted:#9aa4b2;--blue:#5795f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}.app{width:min(760px,100%);margin:auto;padding:28px 20px}header,.section-head,.progress-top,.progress-foot{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:28px}.brand{display:flex;gap:12px;align-items:center}.logo{background:#2f6ed1;border-radius:13px;padding:10px;font-size:22px}.brand h1{font-size:17px;margin:0}.brand p{font-size:11px;color:var(--muted);margin:0}button,input,select{font:inherit}button{cursor:pointer}.icon-btn,.small-btn{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px}.header-actions{display:flex;gap:7px}h2{font-size:27px;margin:0}.sub,.note{color:var(--muted);font-size:12px}.progress-card{background:#1c2636;border:1px solid #34445d;border-radius:18px;padding:18px;margin:20px 0 25px}.count{color:#b9d3ff}.bar{height:8px;background:#354153;border-radius:20px;overflow:hidden;margin-top:12px}.bar div{height:100%;width:0;background:#5795f7}.section-head{margin-bottom:12px}.add-btn{background:var(--blue);border:0;color:white;border-radius:11px;padding:10px 14px}.group-title{font-size:13px;color:#b9c7d9;margin:22px 0 9px}.group-title small{color:var(--muted)}.task-list{display:grid;gap:10px}.task{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.task.done{opacity:.6}.check{width:22px;height:22px;accent-color:var(--blue)}.task-main{flex:1;min-width:0}.task-title{font-weight:650;overflow-wrap:anywhere}.done .task-title{text-decoration:line-through}.task-meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:4px}.tag{background:#26364d;color:#a9ccff;border-radius:6px;padding:2px 7px}.overdue{background:#44292c;color:#ffaaaa}.once{background:#3b3047;color:#d7b9ff}.task-actions{display:flex;gap:5px}.empty{padding:20px;text-align:center;border:1px dashed #3b4554;border-radius:15px;color:var(--muted)}.empty strong{display:block;color:var(--text)}.note{line-height:1.7;margin-top:20px}dialog{width:min(440px,calc(100% - 28px));border:1px solid #3a4554;border-radius:18px;background:#1a1f28;color:var(--text);padding:0}dialog::backdrop{background:#05070bcc}.modal{padding:22px}.modal h3{margin:0 0 18px}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:12px;color:#aab4c2}.field input,.field select{width:100%;background:#10141b;border:1px solid #394353;border-radius:10px;padding:12px;color:var(--text);min-height:44px}.help{font-size:11px;color:var(--muted);margin:-7px 0 12px}.hidden{display:none!important}.reminder-list{display:grid;gap:8px;background:#121720;border:1px solid #303b4b;border-radius:12px;padding:11px}.reminder-option{display:flex;align-items:center;gap:9px;font-size:13px}.reminder-option input{accent-color:var(--blue)}.modal-actions{display:flex;gap:9px;margin-top:20px}.modal-actions button{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:#252c38;color:white}.modal-actions .primary{background:#2f6ed1}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#e8edf5;color:#111;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s}.toast.show{opacity:1}footer{text-align:center;color:#697483;font-size:10px;margin:30px}
 </style>
 </head>
-<body>
-<main class="app">
-<header>
- <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><div><h1>Weekly Tasks</h1><p>PERSONAL TASK MANAGER</p></div></div>
- <div class="header-actions"><button class="icon-btn" id="exportBtn" title="バックアップを書き出す" aria-label="バックアップを書き出す">⇧</button><button class="icon-btn" id="importBtn" title="バックアップを読み込む" aria-label="バックアップを読み込む">⇩</button><input id="importFile" type="file" accept="application/json" hidden></div>
-</header>
-<section>
- <h2>課題管理</h2><p class="sub" id="weekLabel"></p>
- <div class="progress-card"><div class="progress-top"><span>全課題の進捗</span><span class="count" id="progressCount">0 / 0 完了</span></div><div class="bar"><div id="progressBar"></div></div><div class="progress-foot"><span id="progressMessage">まずは課題を追加しよう</span><span id="progressPercent">0%</span></div></div>
-</section>
-<section>
- <div class="section-head"><h3>課題一覧</h3><button class="add-btn" id="addBtn">＋ 課題を追加</button></div>
- <div id="taskList"></div>
-</section>
-<p class="note">週間課題は課題ごとに設定した曜日に完了チェックがリセットされます。単発課題は自動更新されません。データはこのブラウザ内に保存されます。通知機能はありません。</p>
-<footer>WEEKLY TASKS · YOUR OWN PACE</footer>
+<body><main class="app">
+<header><div class="brand"><div class="logo">✓</div><div><h1>Weekly Tasks</h1><p>PERSONAL TASK MANAGER</p></div></div><div class="header-actions"><button class="icon-btn" id="exportBtn">⇧</button><button class="icon-btn" id="importBtn">⇩</button><input id="importFile" type="file" accept="application/json" hidden></div></header>
+<section><h2>課題管理</h2><p class="sub" id="weekLabel"></p><div class="progress-card"><div class="progress-top"><b>全課題の進捗</b><span class="count" id="progressCount">0 / 0 完了</span></div><div class="bar"><div id="progressBar"></div></div><div class="progress-foot"><span id="progressMessage">まずは課題を追加しよう</span><span id="progressPercent">0%</span></div></div></section>
+<section><div class="section-head"><h3>課題一覧</h3><button class="add-btn" id="addBtn">＋ 課題を追加</button></div><div id="taskList"></div></section>
+<p class="note">週間課題は設定した曜日に完了チェックがリセットされます。通知タイミングの設定は保存されますが、プッシュ通知の実送信には通知サーバー側の設定が必要です。</p><footer>WEEKLY TASKS · YOUR OWN PACE</footer>
 </main>
-<dialog id="taskDialog"><form class="modal" id="taskForm">
- <h3 id="dialogTitle">課題を追加</h3>
- <div class="field"><label for="taskName">課題名</label><input id="taskName" maxlength="100" placeholder="例：化学レポート" required></div>
- <div class="field"><label for="taskType">課題の種類</label><select id="taskType"><option value="weekly">週間課題（毎週繰り返す）</option><option value="once">単発課題（一度だけ）</option></select></div>
- <div class="field" id="resetDayField"><label for="resetDay">完了チェックをリセットする曜日</label><select id="resetDay"><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option><option value="0">日曜日</option></select></div>
- <div class="help" id="resetHelp">選んだ曜日の午前0時以降、アプリを開いたときにチェックがリセットされます。</div>
- <div class="field"><label for="taskDue">提出期限（任意）</label><input id="taskDue" type="date"></div>
- <div class="modal-actions"><button type="button" id="cancelBtn">キャンセル</button><button class="primary" type="submit">保存する</button></div>
-</form></dialog>
-<div class="toast" id="toast" role="status"></div>
+<dialog id="taskDialog"><form class="modal" id="taskForm"><h3 id="dialogTitle">課題を追加</h3>
+<div class="field"><label for="taskName">課題名</label><input id="taskName" maxlength="100" required placeholder="例：化学レポート"></div>
+<div class="field"><label for="taskType">課題の種類</label><select id="taskType"><option value="weekly">週間課題（毎週繰り返す）</option><option value="once">単発課題（一度だけ）</option></select></div>
+<div class="field" id="resetDayField"><label for="resetDay">完了チェックをリセットする曜日</label><select id="resetDay"><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option><option value="0">日曜日</option></select></div><div class="help" id="resetHelp">選んだ曜日の午前0時以降、アプリを開いたときにチェックがリセットされます。</div>
+<div class="field"><label for="taskDue">提出期限（任意）</label><input id="taskDue" type="datetime-local"></div>
+<div class="field"><label>通知タイミング（複数選択可）</label><div class="reminder-list"><label class="reminder-option"><input type="checkbox" class="reminder-option-input" value="7200"> 5日前</label><label class="reminder-option"><input type="checkbox" class="reminder-option-input" value="2880"> 2日前</label><label class="reminder-option"><input type="checkbox" class="reminder-option-input" value="60"> 1時間前</label></div></div><div class="help">※ 通知の送信機能はサーバー設定後に有効になります。</div>
+<div class="modal-actions"><button type="button" id="cancelBtn">キャンセル</button><button class="primary" type="submit">保存する</button></div></form></dialog><div class="toast" id="toast"></div>
 <script>
-const KEY='weeklyTasks.v1';
-const DAYS=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
-let tasks=[], editingId=null;
-const $=id=>document.getElementById(id);
-const dateOnly=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const KEY='weeklyTasks.v1',DAYS=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];let tasks=[],editingId=null;const $=id=>document.getElementById(id);
 const fmtDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const parseDate=s=>new Date(s+'T12:00:00');
-const addDays=(iso,n)=>{const d=parseDate(iso);d.setDate(d.getDate()+n);return fmtDate(d)};
-const displayDate=s=>s?new Intl.DateTimeFormat('ja-JP',{month:'numeric',day:'numeric',weekday:'short'}).format(parseDate(s)):'期限なし';
+const parseDate=s=>new Date(s+'T12:00:00'),addDays=(s,n)=>{let d=parseDate(s);d.setDate(d.getDate()+n);return fmtDate(d)};
+const displayDate=s=>s?new Intl.DateTimeFormat('ja-JP',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(s.length===10?s+'T23:59:00':s)):'期限なし';
+const selectedReminders=()=>[...document.querySelectorAll('.reminder-option-input:checked')].map(x=>Number(x.value));
+const setReminders=values=>document.querySelectorAll('.reminder-option-input').forEach(x=>x.checked=(values||[]).includes(Number(x.value)));
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function nextResetDate(from,day){const d=dateOnly(from);let delta=(Number(day)-d.getDay()+7)%7;if(delta===0)delta=7;d.setDate(d.getDate()+delta);return fmtDate(d)}
+function nextResetDate(from,day){let d=new Date(from.getFullYear(),from.getMonth(),from.getDate()),delta=(Number(day)-d.getDay()+7)%7;if(!delta)delta=7;d.setDate(d.getDate()+delta);return fmtDate(d)}
 function save(){localStorage.setItem(KEY,JSON.stringify(tasks))}
-function load(){
- try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(tasks))tasks=[]}catch{tasks=[]}
- let migrated=false;
- tasks=tasks.map(t=>{
-  if(!t.type){t.type='weekly';if(t.nextReset){t.resetDay=parseDate(t.nextReset).getDay()}else{t.resetDay=new Date().getDay()}migrated=true}
-  if(t.type==='weekly' && (t.resetDay===undefined||t.resetDay===null)){t.resetDay=t.nextReset?parseDate(t.nextReset).getDay():new Date().getDay();migrated=true}
-  if(t.type==='once'){delete t.nextReset;delete t.resetDay}
-  return t;
- });
- processResets();
- if(migrated)save();
-}
-function processResets(){
- const today=dateOnly(new Date());let changed=false;
- tasks.forEach(t=>{
-  if(t.type!=='weekly')return;
-  if(!t.resetDay && t.resetDay!==0)t.resetDay=t.nextReset?parseDate(t.nextReset).getDay():today.getDay();
-  if(!t.nextReset)t.nextReset=nextResetDate(today,t.resetDay);
-  let next=parseDate(t.nextReset),loops=0;
-  while(dateOnly(next)<=today && loops<520){
-   t.done=false;
-   if(t.dueDate)t.dueDate=addDays(t.dueDate,7);
-   next.setDate(next.getDate()+7);loops++;changed=true;
-  }
-  if(loops)t.nextReset=fmtDate(next);
- });
- if(changed)save();
-}
-function render(){
- processResets();
- const today=dateOnly(new Date());
- $('weekLabel').textContent=`今日は ${new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(today)}`;
- const done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
- $('progressCount').textContent=`${done} / ${total} 完了`;$('progressBar').style.width=pct+'%';$('progressPercent').textContent=pct+'%';
- $('progressMessage').textContent=total?(pct===100?'全部完了！おつかれさま！':'自分のペースで進めよう'):'まずは課題を追加しよう';
- const weekly=tasks.filter(t=>t.type!=='once'), once=tasks.filter(t=>t.type==='once');
- const sort=(a,b)=>(a.done-b.done)||((a.dueDate||'9999').localeCompare(b.dueDate||'9999'));
- const card=t=>{
-  const overdue=t.dueDate&&!t.done&&t.dueDate<fmtDate(today);
-  const meta=t.type==='once'?`<span class="tag once">単発課題</span>`:`<span class="tag">毎週${DAYS[t.resetDay??0]}にリセット</span>`;
-  return `<article class="task ${t.done?'done':''}">
-   <input class="check" type="checkbox" aria-label="${escapeHTML(t.name)}を完了" data-check="${t.id}" ${t.done?'checked':''}>
-   <div class="task-main"><div class="task-title">${escapeHTML(t.name)}</div><div class="task-meta">${meta}<span class="tag ${overdue?'overdue':''}">${t.dueDate?(overdue?'期限超過 · ':'期限 · ')+displayDate(t.dueDate):'期限なし'}</span>${t.type!=='once'?`<span>次回：${displayDate(t.nextReset)}</span>`:''}</div></div>
-   <div class="task-actions"><button class="small-btn" data-edit="${t.id}" aria-label="編集">✎</button><button class="small-btn" data-delete="${t.id}" aria-label="削除">⋯</button></div>
-  </article>`;
- };
- let html='';
- if(weekly.length){html+=`<h4 class="group-title">週間課題 <small>${weekly.filter(t=>t.done).length}/${weekly.length} 完了</small></h4><div class="task-list">${[...weekly].sort(sort).map(card).join('')}</div>`}
- else{html+='<div class="empty compact"><strong>週間課題はありません</strong>毎週繰り返す課題を追加できます。</div>'}
- if(once.length){html+=`<h4 class="group-title">単発課題 <small>${once.filter(t=>t.done).length}/${once.length} 完了</small></h4><div class="task-list">${[...once].sort(sort).map(card).join('')}</div>`}
- else{html+='<h4 class="group-title">単発課題</h4><div class="empty compact"><strong>単発課題はありません</strong>一度だけの課題はこちらに表示されます。</div>'}
- $('taskList').innerHTML=html;
-}
-function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
-function syncTypeFields(){const weekly=$('taskType').value==='weekly';$('resetDayField').classList.toggle('hidden',!weekly);$('resetHelp').classList.toggle('hidden',!weekly)}
-function openAdd(){editingId=null;$('dialogTitle').textContent='課題を追加';$('taskName').value='';$('taskDue').value='';$('taskType').value='weekly';$('resetDay').value=String(new Date().getDay());syncTypeFields();$('taskDialog').showModal();$('taskName').focus()}
-function openEdit(id){const t=tasks.find(x=>x.id===id);if(!t)return;editingId=id;$('dialogTitle').textContent='課題を編集';$('taskName').value=t.name;$('taskDue').value=t.dueDate||'';$('taskType').value=t.type||'weekly';$('resetDay').value=String(t.resetDay??new Date().getDay());syncTypeFields();$('taskDialog').showModal()}
-$('addBtn').onclick=openAdd;$('cancelBtn').onclick=()=>$('taskDialog').close();$('taskType').onchange=syncTypeFields;
-$('taskForm').addEventListener('submit',e=>{
- e.preventDefault();const name=$('taskName').value.trim();if(!name)return;
- const due=$('taskDue').value||null,type=$('taskType').value,resetDay=Number($('resetDay').value),today=fmtDate(new Date());
- if(editingId){
-  const t=tasks.find(x=>x.id===editingId);
-  if(t){const oldType=t.type||'weekly',oldResetDay=t.resetDay;t.name=name;t.dueDate=due;t.type=type;
-   if(type==='weekly'){t.resetDay=resetDay;if(oldType!=='weekly'||!t.nextReset||oldResetDay!==resetDay)t.nextReset=nextResetDate(new Date(),resetDay)}
-   else{delete t.nextReset;delete t.resetDay}
-  }
- }else{
-  const task={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,dueDate:due,type,done:false};
-  if(type==='weekly'){task.resetDay=resetDay;task.nextReset=nextResetDate(new Date(),resetDay)}
-  tasks.push(task);
- }
- save();$('taskDialog').close();render();toast(editingId?'課題を更新しました':'課題を追加しました');
-});
-$('taskList').addEventListener('change',e=>{const id=e.target.dataset.check;if(!id)return;const t=tasks.find(x=>x.id===id);if(t){t.done=e.target.checked;save();render()}});
-$('taskList').addEventListener('click',e=>{
- const edit=e.target.closest('[data-edit]')?.dataset.edit;if(edit){openEdit(edit);return}
- const del=e.target.closest('[data-delete]')?.dataset.delete;if(del){const t=tasks.find(x=>x.id===del);if(t&&confirm(`「${t.name}」を削除しますか？`)){tasks=tasks.filter(x=>x.id!==del);save();render();toast('課題を削除しました')}}
-});
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Weekly Tasks',version:2,tasks},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='weekly-tasks-backup.json';a.click();URL.revokeObjectURL(a.href);toast('バックアップを書き出しました')};
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const incoming=Array.isArray(data)?data:data.tasks;if(!Array.isArray(incoming))throw Error();if(confirm('現在の課題をバックアップの内容で置き換えますか？')){tasks=incoming.filter(t=>t&&t.id&&t.name).map(t=>{if(!t.type)t.type='weekly';if(t.type==='weekly'){if(t.resetDay===undefined)t.resetDay=t.nextReset?parseDate(t.nextReset).getDay():new Date().getDay();if(!t.nextReset)t.nextReset=nextResetDate(new Date(),t.resetDay)}else{delete t.nextReset;delete t.resetDay}return t});save();render();toast('バックアップを読み込みました')}}catch{alert('バックアップファイルを読み込めませんでした。')}e.target.value=''};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
-load();render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-</script>
-</body>
-</html>
+function load(){try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(tasks))tasks=[]}catch{tasks=[]}let migrated=false;tasks=tasks.map(t=>{if(t.dueDate&&!t.dueAt){t.dueAt=t.dueDate+'T23:59';migrated=true}if(!Array.isArray(t.reminders)){t.reminders=[];migrated=true}if(!t.type){t.type='weekly';t.resetDay=t.nextReset?parseDate(t.nextReset).getDay():new Date().getDay();migrated=true}if(t.type==='weekly'&&(t.resetDay===undefined||t.resetDay===null)){t.resetDay=t.nextReset?parseDate(t.nextReset).getDay():new Date().getDay();migrated=true}if(t.type==='once'){delete t.nextReset;delete t.resetDay}if(t.dueAt)t.dueDate=t.dueAt.slice(0,10);return t});processResets();if(migrated)save()}
+function processResets(){let today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());let changed=false;tasks.forEach(t=>{if(t.type!=='weekly')return;if(t.resetDay===undefined)t.resetDay=t.nextReset?parseDate(t.nextReset).getDay():today.getDay();if(!t.nextReset)t.nextReset=nextResetDate(today,t.resetDay);let next=parseDate(t.nextReset),loops=0;while(new Date(next.getFullYear(),next.getMonth(),next.getDate())<=today&&loops<520){t.done=false;if(t.dueAt){let d=new Date(t.dueAt);d.setDate(d.getDate()+7);t.dueAt=fmtDate(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');t.dueDate=t.dueAt.slice(0,10)}else if(t.dueDate){t.dueDate=addDays(t.dueDate,7);t.dueAt=t.dueDate+'T23:59'}next.setDate(next.getDate()+7);loops++;changed=true}if(loops)t.nextReset=fmtDate(next)});if(changed)save()}
+function render(){processResets();let now=new Date(),today=fmtDate(now);$('weekLabel').textContent=`今日は ${new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(now)}`;let done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;$('progressCount').textContent=`${done} / ${total} 完了`;$('progressBar').style.width=pct+'%';$('progressPercent').textContent=pct+'%';$('progressMessage').textContent=total?(pct===100?'全部完了！おつかれさま！':'自分のペースで進めよう'):'まずは課題を追加しよう';
+let weekly=tasks.filter(t=>t.type!=='once'),once=tasks.filter(t=>t.type==='once'),sort=(a,b)=>(a.done-b.done)||((a.dueAt||'9999').localeCompare(b.dueAt||'9999'));
+const card=t=>{let overdue=t.dueAt&&!t.done&&new Date(t.dueAt)<new Date(),meta=t.type==='once'?'<span class="tag once">単発課題</span>':`<span class="tag">毎週${DAYS[t.resetDay??0]}にリセット</span>`,rem=t.reminders?.length?`<span>通知設定：${t.reminders.length}件</span>`:'';return `<article class="task ${t.done?'done':''}"><input class="check" type="checkbox" data-check="${t.id}" ${t.done?'checked':''}><div class="task-main"><div class="task-title">${escapeHTML(t.name)}</div><div class="task-meta">${meta}<span class="tag ${overdue?'overdue':''}">${t.dueAt?(overdue?'期限超過 · ':'期限 · ')+displayDate(t.dueAt):'期限なし'}</span>${t.type!=='once'?`<span>次回：${displayDate(t.nextReset)}</span>`:''}${rem}</div></div><div class="task-actions"><button class="small-btn" data-edit="${t.id}">✎</button><button class="small-btn" data-delete="${t.id}">⋯</button></div></article>`};
+let html=weekly.length?`<h4 class="group-title">週間課題 <small>${weekly.filter(t=>t.done).length}/${weekly.length} 完了</small></h4><div class="task-list">${[...weekly].sort(sort).map(card).join('')}</div>`:'<div class="empty"><strong>週間課題はありません</strong>毎週繰り返す課題を追加できます。</div>';html+=once.length?`<h4 class="group-title">単発課題 <small>${once.filter(t=>t.done).length}/${once.length} 完了</small></h4><div class="task-list">${[...once].sort(sort).map(card).join('')}</div>`:'<h4 class="group-title">単発課題</h4><div class="empty"><strong>単発課題はありません</strong>一度だけの課題はこちらに表示されます。</div>';$('taskList').innerHTML=html}
+function toast(s){let e=$('toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2000)}
+function syncType(){let w=$('taskType').value==='weekly';$('resetDayField').classList.toggle('hidden',!w);$('resetHelp').classList.toggle('hidden',!w)}
+function openAdd(){editingId=null;$('dialogTitle').textContent='課題を追加';$('taskName').value='';$('taskDue').value='';setReminders([]);$('taskType').value='weekly';$('resetDay').value=String(new Date().getDay());syncType();$('taskDialog').showModal()}
+function openEdit(id){let t=tasks.find(x=>x.id===id);if(!t)return;editingId=id;$('dialogTitle').textContent='課題を編集';$('taskName').value=t.name;$('taskDue').value=t.dueAt||(t.dueDate?t.dueDate+'T23:59':'');setReminders(t.reminders||[]);$('taskType').value=t.type||'weekly';$('resetDay').value=String(t.resetDay??new Date().getDay());syncType();$('taskDialog').showModal()}
+$('addBtn').onclick=openAdd;$('cancelBtn').onclick=()=>$('taskDialog').close();$('taskType').onchange=syncType;
+$('taskForm').onsubmit=e=>{e.preventDefault();let name=$('taskName').value.trim();if(!name)return;let dueAt=$('taskDue').value||null,dueDate=dueAt?dueAt.slice(0,10):null,reminders=selectedReminders(),type=$('taskType').value,resetDay=Number($('resetDay').value);if(editingId){let t=tasks.find(x=>x.id===editingId),oldType=t.type||'weekly',oldDay=t.resetDay;t.name=name;t.dueAt=dueAt;t.dueDate=dueDate;t.reminders=reminders;t.type=type;if(type==='weekly'){t.resetDay=resetDay;if(oldType!=='weekly'||!t.nextReset||oldDay!==resetDay)t.nextReset=nextResetDate(new Date(),resetDay)}else{delete t.nextReset;delete t.resetDay}}else{let t={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,dueAt,dueDate,reminders,type,done:false};if(type==='weekly'){t.resetDay=resetDay;t.nextReset=nextResetDate(new Date(),resetDay)}tasks.push(t)}save();$('taskDialog').close();render();toast(editingId?'課題を更新しました':'課題を追加しました')};
+$('taskList').onchange=e=>{let id=e.target.dataset.check;if(!id)return;let t=tasks.find(x=>x.id===id);if(t){t.done=e.target.checked;save();render()}};
+$('taskList').onclick=e=>{let edit=e.target.closest('[data-edit]')?.dataset.edit;if(edit){openEdit(edit);return}let id=e.target.closest('[data-delete]')?.dataset.delete;if(id){let t=tasks.find(x=>x.id===id);if(t&&confirm(`「${t.name}」を削除しますか？`)){tasks=tasks.filter(x=>x.id!==id);save();render();toast('課題を削除しました')}}};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Weekly Tasks',version:3,tasks},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='weekly-tasks-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.tasks;if(!Array.isArray(incoming))throw Error();if(confirm('現在の課題をバックアップの内容で置き換えますか？')){tasks=incoming.filter(t=>t&&t.id&&t.name).map(t=>{if(t.dueDate&&!t.dueAt)t.dueAt=t.dueDate+'T23:59';if(!Array.isArray(t.reminders))t.reminders=[];if(!t.type)t.type='weekly';if(t.type==='weekly'){if(t.resetDay===undefined)t.resetDay=t.nextReset?parseDate(t.nextReset).getDay():new Date().getDay();if(!t.nextReset)t.nextReset=nextResetDate(new Date(),t.resetDay)}else{delete t.nextReset;delete t.resetDay}if(t.dueAt)t.dueDate=t.dueAt.slice(0,10);return t});save();render();toast('バックアップを読み込みました')}}catch{alert('バックアップファイルを読み込めませんでした。')}e.target.value=''};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});load();render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script></body></html>
